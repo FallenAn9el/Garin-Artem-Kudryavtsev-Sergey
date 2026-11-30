@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <title>Заявки на ремонт — Колледж</title>
+  <style>
+    body { font-family: sans-serif; max-width: 700px; margin: 20px auto; }
+    input, textarea, select, button { margin: 5px 0; padding: 8px; width: 100%; }
+    table { width: 100%; border-collapse: collapse; margin-top: 20px; }
+    th, td { border: 1px solid #ccc; padding: 8px; text-align: left; }
+  </style>
+</head>
+<body>
+  <h2>Подать заявку на ремонт</h2>
+  <form id="repairForm">
+    <input type="text" id="room" placeholder="Номер кабинета (например, 305)" maxlength="5" required>
+    <textarea id="desc" placeholder="Опишите проблему" required></textarea>
+    <button type="submit">Отправить заявку</button>
+  </form>
+
+  <h2>Журнал заявок</h2>
+  <table>
+    <thead>
+      <tr><th>№</th><th>Кабинет</th><th>Проблема</th><th>Статус</th></tr>
+    </thead>
+    <tbody id="list"></tbody>
+  </table>
+
+  <script>
+    const list = document.getElementById('list');
+    let count = 0;
+
+    document.getElementById('repairForm').onsubmit = (e) => {
+      e.preventDefault();
+      const room = document.getElementById('room').value.trim();
+      const desc = document.getElementById('desc').value.trim();
+      if (!room || !desc) return alert('Заполните все поля!');
+      count++;
+      const row = `<tr>
+        <td>${count}</td>
+        <td>${room}</td>
+        <td>${desc}</td>
+        <td class="status-cell">Новая</td>
+      </tr>`;
+      list.innerHTML += row;
+      e.target.reset();
+    };
+  </script>
+</body>
+</html>   
