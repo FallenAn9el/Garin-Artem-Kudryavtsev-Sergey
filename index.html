@@ -40,7 +40,14 @@
         <td>${count}</td>
         <td>${room}</td>
         <td>${desc}</td>
-        <td class="status-cell">Новая</td>
+        <td>
+  <select>
+    <option value="Новая" selected>Новая</option>
+    <option value="В работе">В работе</option>
+    <option value="Выполнена">Выполнена</option>
+  </select>
+</td>
+
       </tr>`;
       list.innerHTML += row;
       e.target.reset();
